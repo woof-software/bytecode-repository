@@ -239,6 +239,37 @@ describe("AssetListFactoryV2", function () {
             ).to.be.revertedWithCustomError(assetListFactory, "NonExistingVersion");
         });
 
+        it("Should revert when alternative of the current version doesn't exist", async () => {
+            const { assetListFactory, timelock, version_2_0_0 } = await restore();
+
+            await assetListFactory.connect(timelock).setVersion(version_2_0_0);
+
+            await expect(
+                assetListFactory
+                    .connect(timelock)
+                    .setVersion({ version: version_2_0_0.version, alternative: "optimized" })
+            ).to.be.revertedWithCustomError(assetListFactory, "NonExistingVersion");
+        });
+
+        it("Should allow timelock to set the current version again", async () => {
+            const { assetListFactory, timelock, version_2_0_0 } = await restore();
+
+            await assetListFactory.connect(timelock).setVersion(version_2_0_0);
+
+            await expect(assetListFactory.connect(timelock).setVersion(version_2_0_0))
+                .to.emit(assetListFactory, "VersionSet")
+                .withArgs([
+                    [version_2_0_0.version.major, version_2_0_0.version.minor, version_2_0_0.version.patch],
+                    version_2_0_0.alternative
+                ]);
+
+            const currentVersion = await assetListFactory.version();
+            expect(currentVersion.version.major).to.equal(version_2_0_0.version.major);
+            expect(currentVersion.version.minor).to.equal(version_2_0_0.version.minor);
+            expect(currentVersion.version.patch).to.equal(version_2_0_0.version.patch);
+            expect(currentVersion.alternative).to.equal(version_2_0_0.alternative);
+        });
+
         describe("Version rules", function () {
             const fixtureWithMock = async () => {
                 const timelock = (await ethers.getSigners())[0];
@@ -270,9 +301,38 @@ describe("AssetListFactoryV2", function () {
                 expect((await factory.version()).version.major).to.equal(2n);
             });
 
-            it("1.5.3 => 1.5.3 reverts", async () => {
+            it("1.5.3 => 1.5.3 (same version)", async () => {
                 const factory = await loadFixture(fixtureWithMock);
-                await expect(factory.setVersion(v(1n, 5n, 3n))).to.be.revertedWithCustomError(factory, "SameVersion");
+                await expect(factory.setVersion(v(1n, 5n, 3n)))
+                    .to.emit(factory, "VersionSet")
+                    .withArgs([[1n, 5n, 3n], ""]);
+                const result = await factory.version();
+                expect(result.version.major).to.equal(1n);
+                expect(result.version.minor).to.equal(5n);
+                expect(result.version.patch).to.equal(3n);
+                expect(result.alternative).to.equal("");
+            });
+
+            it("1.5.3 => 1.5.3-optimized (different alternative of the same version)", async () => {
+                const factory = await loadFixture(fixtureWithMock);
+                const newVersion = { ...v(1n, 5n, 3n), alternative: "optimized" };
+                await expect(factory.setVersion(newVersion))
+                    .to.emit(factory, "VersionSet")
+                    .withArgs([[1n, 5n, 3n], "optimized"]);
+                const result = await factory.version();
+                expect(result.version.major).to.equal(1n);
+                expect(result.version.minor).to.equal(5n);
+                expect(result.version.patch).to.equal(3n);
+                expect(result.alternative).to.equal("optimized");
+            });
+
+            it("1.5.3-optimized => 1.5.3 (back to the default alternative)", async () => {
+                const factory = await loadFixture(fixtureWithMock);
+                await factory.setVersion({ ...v(1n, 5n, 3n), alternative: "optimized" });
+                await factory.setVersion(v(1n, 5n, 3n));
+                const result = await factory.version();
+                expect(result.version.patch).to.equal(3n);
+                expect(result.alternative).to.equal("");
             });
 
             it("1.5.3 => 1.4.9 reverts", async () => {
