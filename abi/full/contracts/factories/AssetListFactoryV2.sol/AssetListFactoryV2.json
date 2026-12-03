@@ -7,7 +7,6 @@
     "error NonExistingVersion()",
     "error OnlyIterativeUpdate()",
     "error OnlyTimelock()",
-    "error SameVersion()",
     "event AssetListCreated(address indexed assetList, tuple(address asset, address priceFeed)[] assetConfigs)",
     "event VersionSet(tuple(tuple(uint64 major, uint64 minor, uint64 patch) version, string alternative) _newVersion)",
     "function ASSET_LIST_CT() view returns (bytes32)",

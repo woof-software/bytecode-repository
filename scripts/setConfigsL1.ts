@@ -97,6 +97,8 @@ const CONTRACT_TYPES = [
     "ConfiguratorProxy",
     "CometRewards",
     "CometProxyAdmin",
+    "ConfiguratorOptimism",
+    "CometProxyAdminOptimism",
 
     // Bulkers
     "MainnetBulker",
