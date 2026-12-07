@@ -112,28 +112,17 @@ export const INITIAL_BYTECODES: InitialBytecodeEntry[] = [
         )
     },
     {
+        // AssetList V2 dropped CometExtAssetList: CometWithExtendedAssetList now uses the plain CometExt.
         contractType: "CometExtWithAssetList",
-        bytecodeFile: "bytecodes/Comet/CometExtAssetList.json",
-        sourceURL: pinnedSourceURL(
-            COMET_REPO,
-            "bytecodes/Comet/CometExtAssetList.json",
-            "contracts/CometExtAssetList.sol"
-        )
+        bytecodeFile: "bytecodes/Comet/CometExt.json",
+        sourceURL: pinnedSourceURL(COMET_REPO, "bytecodes/Comet/CometExt.json", "contracts/CometExt.sol")
     },
     {
         contractType: "AssetList",
         bytecodeFile: "bytecodes/Comet/AssetList.json",
         sourceURL: pinnedSourceURL(COMET_REPO, "bytecodes/Comet/AssetList.json", "contracts/AssetList.sol")
-    },
-    {
-        contractType: "AssetListFactory",
-        bytecodeFile: "bytecodes/Comet/AssetListFactory.json",
-        sourceURL: pinnedSourceURL(
-            COMET_REPO,
-            "bytecodes/Comet/AssetListFactory.json",
-            "contracts/AssetListFactory.sol"
-        )
     }
+    // AssetListFactory is no longer shipped by comet (moved to test/); use AssetListFactoryV2 from this repo.
 
     // // ── Bridge Receivers (woof-software/comet) ──────────
     // {
@@ -217,6 +206,24 @@ export const INITIAL_BYTECODES: InitialBytecodeEntry[] = [
     //         COMET_REPO,
     //         "bytecodes/CometInfrastructure/CometProxyAdmin.json",
     //         "contracts/CometProxyAdmin.sol"
+    //     )
+    // },
+    // {
+    //     contractType: "ConfiguratorOptimism",
+    //     bytecodeFile: "bytecodes/CometInfrastructure/ConfiguratorOptimism.json",
+    //     sourceURL: pinnedSourceURL(
+    //         COMET_REPO,
+    //         "bytecodes/CometInfrastructure/ConfiguratorOptimism.json",
+    //         "contracts/marketupdates/ConfiguratorOptimism.sol"
+    //     )
+    // },
+    // {
+    //     contractType: "CometProxyAdminOptimism",
+    //     bytecodeFile: "bytecodes/CometInfrastructure/CometProxyAdminOptimism.json",
+    //     sourceURL: pinnedSourceURL(
+    //         COMET_REPO,
+    //         "bytecodes/CometInfrastructure/CometProxyAdminOptimism.json",
+    //         "contracts/marketupdates/CometProxyAdminOptimism.sol"
     //     )
     // },
 
