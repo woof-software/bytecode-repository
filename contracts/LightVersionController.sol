@@ -2,7 +2,7 @@
 pragma solidity 0.8.30;
 
 import { AccessControlUpgradeable } from "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol";
-import { UUPSUpgradeable } from "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol";
+import { UUPSUpgradeable } from "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol";
 import { Strings } from "@openzeppelin/contracts/utils/Strings.sol";
 import { BytecodeStore } from "./libraries/BytecodeStore.sol";
 import { IBytecodeProvider } from "./interfaces/IBytecodeProvider.sol";
@@ -81,7 +81,6 @@ contract LightVersionController is AccessControlUpgradeable, UUPSUpgradeable, IB
     function initialize(address _initialAdmin, string memory _testingPurpose) external initializer {
         if (_initialAdmin == address(0)) revert ZeroAddress();
         __AccessControl_init();
-        __UUPSUpgradeable_init();
         _grantRole(DEFAULT_ADMIN_ROLE, _initialAdmin);
         testingPurpose = _testingPurpose;
     }

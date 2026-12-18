@@ -2,7 +2,6 @@
 
 ## VersionController
 
-assignDeveloperForContractType
 This contract manages versioned smart contract bytecode storage, developer role assignment, and cryptographic audit verification for cross-chain deployment systems.
 - The contract implements semantic versioning (Major.Minor.Patch) with support for alternative versions (e.g., "gas-optimized", "minimal") for the same base version.
 - Bytecode is stored using SSTORE2 optimization.
