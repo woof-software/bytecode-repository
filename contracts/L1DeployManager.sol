@@ -3,7 +3,8 @@ pragma solidity 0.8.30;
 
 import { Create2 } from "@openzeppelin/contracts/utils/Create2.sol";
 import { Address, Errors } from "@openzeppelin/contracts/utils/Address.sol";
-import { UUPSUpgradeable } from "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol";
+import { Initializable } from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
+import { UUPSUpgradeable } from "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol";
 import { Client } from "@chainlink/contracts-ccip/contracts/libraries/Client.sol";
 import { IRouterClient } from "@chainlink/contracts-ccip/contracts/interfaces/IRouterClient.sol";
 import { IVersionController, Types } from "./interfaces/IVersionController.sol";
@@ -35,7 +36,7 @@ import { IL1DeployManager } from "./interfaces/IL1DeployManager.sol";
  * - Address computation matches L2DeployManager behavior exactly, guaranteeing identical contract addresses across all supported networks.
  * - The contract serves as the canonical L1 coordinator for the BytecodeRepository ecosystem, bridging audited bytecode storage with multi-chain deployment execution.
  */
-contract L1DeployManager is IL1DeployManager, UUPSUpgradeable {
+contract L1DeployManager is IL1DeployManager, Initializable, UUPSUpgradeable {
     /// @notice Admin role for AccessControl.
     bytes32 public constant DEFAULT_ADMIN_ROLE = 0x00;
     /// @notice Guardian role for AccessControl.
@@ -62,9 +63,7 @@ contract L1DeployManager is IL1DeployManager, UUPSUpgradeable {
     /// @notice Allows anyone to donate ETH which can later be used by devs to pay for cross-chain messages.
     receive() external payable {}
 
-    function initialize() external initializer {
-        __UUPSUpgradeable_init();
-    }
+    function initialize() external initializer {}
 
     /// @notice Validates that the caller is the Governor.
     /// @dev The role is checked through the VersionController.

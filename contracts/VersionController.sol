@@ -5,7 +5,7 @@ import {
     AccessControlEnumerableUpgradeable,
     AccessControlUpgradeable
 } from "@openzeppelin/contracts-upgradeable/access/extensions/AccessControlEnumerableUpgradeable.sol";
-import { UUPSUpgradeable } from "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol";
+import { UUPSUpgradeable } from "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol";
 import { EIP712Upgradeable } from "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol";
 import { EnumerableSet } from "@openzeppelin/contracts/utils/structs/EnumerableSet.sol";
 import { ECDSA } from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
@@ -13,7 +13,7 @@ import { Strings } from "@openzeppelin/contracts/utils/Strings.sol";
 import { BytecodeStore } from "./libraries/BytecodeStore.sol";
 import { IVersionController, IAccessControl } from "./interfaces/IVersionController.sol";
 
-/**assignDeveloperForContractType
+/**
  * @title VersionController
  * @author WOOF! Software
  * @custom:security-contact dmitriy@woof.software
@@ -106,7 +106,6 @@ contract VersionController is
     function initialize(address _initialAdmin, address _guardian) external initializer {
         if (_initialAdmin == address(0) || _guardian == address(0)) revert ZeroAddress();
         __AccessControlEnumerable_init();
-        __UUPSUpgradeable_init();
         __EIP712_init("VersionController", "1");
         _grantRole(DEFAULT_ADMIN_ROLE, _initialAdmin);
         _grantRole(GUARDIAN_ROLE, _guardian);
